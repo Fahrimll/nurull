@@ -1,0 +1,1087 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <title>Taman Nurul - The Secret Garden</title>
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Comfortaa:wght=500;700&family=Playfair+Display:ital,wght=0,600;0,700;1,700&display=swap');
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            -webkit-tap-highlight-color: transparent;
+        }
+
+        body {
+            background: #111613;
+            min-height: 100vh;
+            min-height: -webkit-fill-available;
+            overflow-x: hidden;
+            font-family: 'Comfortaa', cursive;
+            user-select: none;
+            color: #e2f0e9;
+        }
+
+        /* --- BACKGROUND PER HALAMAN --- */
+        .bg-universe {
+            position: fixed;
+            width: 100%; height: 100%;
+            top: 0; left: 0;
+            background-size: cover;
+            background-position: center;
+            z-index: 1;
+            transition: all 1.2s cubic-bezier(0.25, 1, 0.5, 1);
+        }
+
+        .theme-p1 { background-image: radial-gradient(circle at 50% 50%, rgba(110, 40, 60, 0.6) 0%, rgba(15, 20, 17, 1) 100%); }
+        .theme-p2 {
+            background-image: radial-gradient(circle at 50% 50%, rgba(143, 53, 89, 0.85) 0%, rgba(14, 18, 15, 0.99) 100%), 
+                              url('https://images.unsplash.com/photo-1518709268805-4e9042af9f23?q=80&w=1000&auto=format&fit=crop');
+        }
+        .theme-p3 { background-image: radial-gradient(circle at 50% 50%, #2b1118 0%, #0f1210 100%); }
+        .theme-game { background-image: radial-gradient(circle at 50% 50%, rgba(40, 45, 42, 0.9) 0%, rgba(10, 12, 11, 0.99) 100%); }
+        .theme-booth { background-image: radial-gradient(circle at 50% 50%, #3a1c24 0%, #140d10 100%); }
+        .theme-philo { background-image: radial-gradient(circle at 50% 50%, rgba(178, 201, 189, 0.4) 0%, rgba(15, 20, 17, 1) 100%); }
+        .theme-gallery { background-image: radial-gradient(circle at 50% 50%, rgba(90, 40, 60, 0.55) 0%, rgba(12, 14, 12, 1) 100%); }
+        .theme-letter { background-image: radial-gradient(circle at 50% 50%, rgba(143, 53, 89, 0.5) 0%, rgba(15, 18, 16, 1) 100%); }
+
+        .bg-overlay-glow {
+            position: fixed; width: 100%; height: 100%; top: 0; left: 0;
+            background: radial-gradient(circle at var(--cx, 50%) var(--cy, 50%), rgba(255, 143, 171, 0.15) 0%, rgba(105, 255, 170, 0.01) 40%, transparent 65%);
+            z-index: 2; pointer-events: none;
+        }
+
+        .falling-petal {
+            position: absolute;
+            background: linear-gradient(135deg, #ffccd5, #ff4d6d);
+            border-radius: 150px 0 150px 60px;
+            opacity: 0.4; pointer-events: none;
+            animation: fallSway 8s linear infinite;
+        }
+
+        @keyframes fallSway {
+            0% { transform: translateY(-10vh) translateX(0) rotate(0deg) scale(0.5); opacity: 0; }
+            15% { opacity: 0.6; }
+            90% { opacity: 0.6; }
+            100% { transform: translateY(110vh) translateX(100px) rotate(360deg) scale(1); opacity: 0; }
+        }
+
+        /* --- LAYOUT PAGES --- */
+        .page {
+            position: absolute;
+            width: 100%; min-height: 100vh;
+            display: flex; flex-direction: column;
+            justify-content: center; align-items: center;
+            opacity: 0; pointer-events: none;
+            transition: all 0.5s ease-in-out;
+            transform: translateY(10px) scale(0.99);
+            z-index: 5; padding: 20px;
+        }
+
+        .page.active { opacity: 1; pointer-events: auto; transform: translateY(0) scale(1); }
+
+        .live-gradient-text {
+            font-family: 'Playfair Display', serif;
+            font-size: 2rem; font-weight: 700;
+            background: linear-gradient(45deg, #ffccd5, #ffffff, #ff758f, #c2ffd8);
+            background-size: 300% 300%;
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            text-align: center; line-height: 1.2;
+            animation: gradientShift 4s ease infinite;
+            margin-bottom: 5px;
+        }
+        @media (min-width: 768px) { .live-gradient-text { font-size: 3.8rem; } }
+
+        @keyframes gradientShift {
+            0% { background-position: 0% 50%; }
+            50% { background-position: 100% 50%; }
+            100% { background-position: 0% 50%; }
+        }
+
+        /* --- CARD STYLE --- */
+        .minimal-card {
+            background: #ffffff; border: 1.5px solid #111111; border-radius: 24px;
+            width: 100%; max-width: 340px; padding: 40px 25px; text-align: center;
+            box-shadow: 0 15px 35px rgba(0, 0, 0, 0.4); position: relative; z-index: 3;
+        }
+        .minimal-inner-line { position: absolute; top: 8px; left: 8px; right: 8px; bottom: 8px; border: 1px solid rgba(0, 0, 0, 0.15); border-radius: 18px; pointer-events: none; }
+        .minimal-title { font-family: 'Playfair Display', serif; font-size: 1.8rem; color: #111111; line-height: 1.3; font-weight: 700; margin-bottom: 8px; }
+        .minimal-subtitle { color: #666666; font-size: 0.85rem; font-weight: 700; letter-spacing: 2px; text-transform: uppercase; margin-bottom: 30px; border-bottom: 1px solid #eeeeee; padding-bottom: 12px; }
+
+        .btn-luxury {
+            padding: 14px 40px; background: linear-gradient(135deg, #ff4d6d, #801a30);
+            color: white; border: 1.5px solid #ffb3c1; border-radius: 50px; font-size: 0.95rem; font-weight: bold;
+            cursor: pointer; box-shadow: 0 8px 25px rgba(255, 77, 109, 0.3); transition: all 0.3s ease; outline: none; position: relative; z-index: 3;
+        }
+        .btn-luxury:hover, .btn-luxury:active { transform: translateY(-2px); box-shadow: 0 12px 30px rgba(255, 77, 109, 0.5); background: linear-gradient(135deg, #ff758f, #ff4d6d); }
+        .btn-back { position: absolute; top: 20px; left: 15px; background: rgba(0, 0, 0, 0.4); backdrop-filter: blur(15px); -webkit-backdrop-filter: blur(15px); border: 1.5px solid #ffb3c1; padding: 8px 15px; border-radius: 25px; font-size: 0.8rem; font-weight: bold; color: #ffe5ec; cursor: pointer; z-index: 20; }
+
+        .luxury-card { background: rgba(15, 20, 17, 0.8); backdrop-filter: blur(25px); -webkit-backdrop-filter: blur(25px); width: 100%; max-width: 340px; padding: 35px 20px; border-radius: 30px; text-align: center; border: 1.5px solid rgba(255, 179, 193, 0.3); box-shadow: 0 25px 50px rgba(0, 0, 0, 0.5); }
+        .pass-box { width: 100%; padding: 12px; border: 2px solid #ff758f; border-radius: 18px; font-size: 1.3rem; text-align: center; outline: none; background: rgba(0, 0, 0, 0.65); color: #fff0f3; margin-bottom: 10px; font-weight: bold; letter-spacing: 5px; transition: all 0.3s; }
+        .hint-text { color: #ffccd5; font-size: 0.8rem; margin-top: -10px; margin-bottom: 20px; font-weight: 500; opacity: 0.9; }
+        .error-text { color: #ff5c7a; font-size: 0.85rem; font-weight: bold; margin-bottom: 15px; display: none; }
+        .shake { animation: shakeAnim 0.4s ease-in-out; }
+        @keyframes shakeAnim { 0%, 100% { transform: translateX(0); } 20%, 60% { transform: translateX(-10px); } 40%, 80% { transform: translateX(10px); } }
+
+        /* --- OPSI MENU MAP --- */
+        .menu-container { text-align: center; width: 100%; max-width: 420px; padding-top: 40px; }
+        .premium-list-options { display: flex; flex-direction: column; gap: 10px; width: 100%; margin-top: 20px; }
+
+        .luxe-floating-pod {
+            background: linear-gradient(135deg, rgba(255, 255, 255, 0.06), rgba(255, 255, 255, 0.01));
+            backdrop-filter: blur(20px); -webkit-backdrop-filter: blur(20px);
+            border: 1.5px solid rgba(255, 179, 193, 0.25);
+            border-radius: 22px; padding: 12px 20px; cursor: pointer;
+            display: flex; align-items: center; justify-content: space-between;
+            transition: all 0.3s ease;
+            box-shadow: 0 8px 20px rgba(0, 0, 0, 0.25);
+        }
+        .luxe-floating-pod:active { transform: scale(0.97); background: rgba(255, 77, 109, 0.15); border-color: #ff4d6d; }
+        @media (min-width: 768px) { .luxe-floating-pod:hover { transform: translateY(-3px) scale(1.02); border-color: #ff4d6d; box-shadow: 0 12px 28px rgba(255, 77, 109, 0.3); } }
+
+        .pod-left { display: flex; align-items: center; gap: 14px; }
+        .pod-icon { font-size: 1.7rem; }
+        .pod-label { font-size: 1.05rem; font-weight: 700; color: #fff; text-transform: uppercase; }
+        .pod-arrow { font-size: 1.1rem; color: #ff758f; }
+
+        /* --- GAME ZONE --- */
+        #gameArea {
+            width: 100%; max-width: 340px; height: 360px; background-color: #7a2f40;
+            background-image: linear-gradient(90deg, transparent 50%, rgba(0,0,0,0.22) 50%), linear-gradient(rgba(0,0,0,0.22) 50%, transparent 50%);
+            background-size: 40px 20px; border: 3px solid #ff758f; border-radius: 30px; position: relative; overflow: hidden; margin-top: 10px; touch-action: none; box-shadow: 0 20px 45px rgba(0,0,0,0.6);
+        }
+        #basket { position: absolute; bottom: 20px; left: 50%; width: 70px; height: 50px; transform: translateX(-50%); display: flex; justify-content: center; align-items: center; font-size: 3rem; filter: drop-shadow(0 5px 10px rgba(0,0,0,0.5)); z-index: 6; }
+        .placed-flower { position: absolute; bottom: 25px; font-size: 1.5rem; animation: flowerPop 0.3s cubic-bezier(0.175, 0.885, 0.32, 1.275); pointer-events: none; z-index: 5; }
+        @keyframes flowerPop { 0% { transform: scale(0) translateY(10px); } 100% { transform: scale(1) translateY(0); } }
+        .game-falling-flower { position: absolute; font-size: 2rem; pointer-events: none; z-index: 4; }
+        .game-status-bar { display: flex; justify-content: space-between; width: 100%; max-width: 340px; font-size: 1rem; font-weight: bold; margin-top: 40px; }
+        .game-overlay { position: absolute; top: 0; left: 0; width: 100%; height: 100%; background: rgba(15, 20, 17, 0.96); display: flex; flex-direction: column; justify-content: center; align-items: center; opacity: 0; pointer-events: none; transition: 0.4s ease; border-radius: 28px; z-index: 10; padding: 20px; }
+        .game-overlay.show { opacity: 1; pointer-events: auto; }
+
+        /* ==================== PHOTOBOOTH MOBILE RESPONSIVE WORKSPACE ==================== */
+        #pageBooth { padding-top: 60px; justify-content: flex-start; overflow-y: auto; }
+        .booth-container { display: flex; flex-direction: column; gap: 20px; width: 100%; max-width: 440px; align-items: center; }
+        
+        @media(min-width: 850px) {
+            .booth-container { flex-direction: row; max-width: 850px; align-items: flex-start; justify-content: center; }
+            .booth-left-pane { flex: 1; max-width: 460px; }
+        }
+
+        .booth-left-pane { display: flex; flex-direction: column; gap: 12px; width: 100%; }
+        .camera-box { width: 100%; aspect-ratio: 4/3; background: #222; border-radius: 20px; border: 2px solid #ff758f; position: relative; overflow: hidden; box-shadow: 0 10px 30px rgba(0,0,0,0.5); }
+        #videoElement { width: 100%; height: 100%; object-fit: cover; transform: scaleX(-1); }
+
+        /* Filter CSS */
+        .f-normal { filter: none; }
+        .f-vintage { filter: sepia(0.55) contrast(1.15) brightness(0.9); }
+        .f-soft { filter: brightness(1.2) saturate(1.15) contrast(0.88); }
+        .f-bw { filter: grayscale(1) contrast(1.25); }
+
+        .countdown-overlay { position: absolute; top: 0; left: 0; width: 100%; height: 100%; background: rgba(0,0,0,0.5); display: flex; flex-direction: column; justify-content: center; align-items: center; font-size: 5rem; font-weight: bold; color: #fff; opacity: 0; pointer-events: none; transition: all 0.2s; font-family: 'Playfair Display', serif; z-index: 10; }
+        .countdown-overlay.show { opacity: 1; }
+        
+        .pause-control-ui { font-size: 0.85rem; text-align: center; background: rgba(15, 20, 17, 0.95); border: 1.5px solid #ff758f; padding: 12px; border-radius: 16px; margin-top: 5px; display: none; flex-direction: column; align-items: center; gap: 8px; box-shadow: 0 8px 20px rgba(0,0,0,0.4); }
+
+        .flash-effect { position: absolute; top:0; left:0; width:100%; height:100%; background: white; opacity: 0; pointer-events: none; z-index: 11; }
+        @keyframes flashAnim { 0% { opacity: 1; } 100% { opacity: 0; } }
+
+        .selector-row { width: 100%; display: flex; flex-direction: column; gap: 6px; background: rgba(255,255,255,0.05); padding: 10px 12px; border-radius: 16px; border: 1px solid rgba(255,179,193,0.2); }
+        .selector-title { font-size: 0.75rem; font-weight: bold; text-transform: uppercase; color: #ffb3c1; letter-spacing: 1px; }
+        .options-flex { display: flex; gap: 8px; overflow-x: auto; width: 100%; padding-bottom: 4px; scrollbar-width: none; }
+        .options-flex::-webkit-scrollbar { display: none; }
+        
+        .opt-btn { background: rgba(0,0,0,0.4); border: 1.5px solid rgba(255,179,193,0.3); color: #fff; padding: 8px 14px; border-radius: 12px; font-size: 0.8rem; cursor: pointer; white-space: nowrap; transition: all 0.2s; }
+        .opt-btn.active { background: #ff4d6d; border-color: #ffccd5; }
+
+        .booth-right-pane { display: flex; flex-direction: column; align-items: center; gap: 12px; width: 100%; max-width: 240px; margin-bottom: 30px; }
+        
+        /* PREMIUM VECTOR PHOTO STRIP BINGKAI */
+        .photo-strip-frame { width: 100%; max-width: 190px; padding: 16px 16px 35px 16px; display: flex; flex-direction: column; gap: 10px; box-shadow: 0 20px 45px rgba(0,0,0,0.6); border-radius: 4px; position: relative; overflow: hidden; }
+
+        /* 1. LUXE BOTANICAL BLOOM (SAGE GREEN WITH FLORAL ELEMENTS) */
+        .fr-botanical-bloom {
+            background: #e2f0e9; border: 6px solid #b2c9bd;
+            background-image: radial-gradient(circle, #ffccd5 18%, transparent 19%), radial-gradient(circle, #ff758f 12%, transparent 13%);
+            background-size: 30px 30px; background-position: 0 0, 15px 15px;
+        }
+
+        /* 2. CUTE COQUETTE RIBBON (PINK WITH RIBBON/BOW VIBE POINTERS) */
+        .fr-cute-ribbon {
+            background: #fff0f3; border: 6px solid #ffccd5;
+            background-image: radial-gradient(#ff4d6d 10%, transparent 11%), linear-gradient(45deg, transparent 45%, #ff4d6d 45%, #ff4d6d 55%, transparent 55%);
+            background-size: 20px 20px;
+        }
+
+        /* 3. ROYAL PEARL SPARKLE */
+        .fr-pearl-love { background: linear-gradient(135deg, #ffe3ec 0%, #ffb3c1 100%); border: 6px solid #ff758f; }
+        .fr-pearl-love::before {
+            content: ''; position: absolute; top: 4px; left: 6px; right: 6px; height: 6px;
+            background: radial-gradient(circle at 35% 35%, #fff 0%, #e2e2e2 60%, #999 100%);
+            border-radius: 50%; z-index: 10; box-shadow: 14px 0 0 #fff, 28px 0 0 #fff, 42px 0 0 #fff, 56px 0 0 #fff, 70px 0 0 #fff, 84px 0 0 #fff, 98px 0 0 #fff, 112px 0 0 #fff, 126px 0 0 #fff;
+        }
+
+        /* 4. LUXE LINE ART DIAGONAL */
+        .fr-doodles {
+            background: #fffbf0; border: 6px solid #eab308;
+            background-image: linear-gradient(45deg, #fef08a 25%, transparent 25%, transparent 75%, #fef08a 75%), linear-gradient(45deg, #fef08a 25%, transparent 25%, transparent 75%, #fef08a 75%);
+            background-size: 24px 24px; background-position: 0 0, 12px 12px;
+        }
+
+        /* 5. MIDNIGHT COSMIC AURORA */
+        .fr-pastel-sky { background: linear-gradient(180deg, #090d16 0%, #2e0854 60%, #121026 100%); border: 6px solid #6366f1; }
+
+        /* COKOT / SLOT FRAME */
+        .strip-slot { 
+            width: 100%; aspect-ratio: 4/3; background: #1a1a1a; overflow: hidden; position: relative; display: flex; align-items: center; justify-content: center; z-index: 5; 
+            border: 3px solid rgba(255, 255, 255, 0.95); box-shadow: inset 0 0 8px rgba(0,0,0,0.4);
+        }
+        .strip-slot canvas { width: 100%; height: 100%; object-fit: cover; display: block; }
+
+        /* Tombol unduh mandiri per slot */
+        .slot-download-btn {
+            position: absolute; right: 5px; bottom: 5px; width: 28px; height: 28px;
+            background: rgba(0, 0, 0, 0.8); border: 1px solid rgba(255,255,255,0.4);
+            border-radius: 50%; color: #fff; display: flex; align-items: center; justify-content: center;
+            font-size: 0.8rem; cursor: pointer; z-index: 15;
+        }
+        .slot-download-btn:active { background: #ff4d6d; scale: 0.9; }
+
+        .strip-footer-logo { text-align: center; font-family: 'Playfair Display', serif; font-size: 0.65rem; font-weight: 700; margin-top: 12px; letter-spacing: 2px; z-index: 5; position: relative; text-transform: uppercase; }
+        .fr-botanical-bloom .strip-footer-logo { color: #2d4a3e; }
+        .fr-cute-ribbon .strip-footer-logo { color: #ff4d6d; }
+        .fr-pearl-love .strip-footer-logo { color: #801a30; }
+        .fr-doodles .strip-footer-logo { color: #78350f; }
+        .fr-pastel-sky .strip-footer-logo { color: #e0e7ff; }
+
+        /* --- EFFECTS LAYER --- */
+        .click-flower-container { position: fixed; pointer-events: none; z-index: 9999; transform: translate(-50%, -50%); }
+        .click-main-flower { font-size: 2rem; animation: mainBloom 0.7s cubic-bezier(0.1, 0.8, 0.3, 1) forwards; }
+        @keyframes mainBloom { 0% { transform: scale(0) rotate(0deg); opacity: 1; } 100% { transform: scale(1.4) rotate(120deg); opacity: 0; } }
+        
+        /* ==================== HIGH-SPEED SPINNING FLOWER BURST ==================== */
+        .massive-bloom-layer { position: fixed; width: 100%; height: 100%; top: 0; left: 0; pointer-events: none; z-index: 999; overflow: hidden; }
+        .stage-bloom-flower { 
+            position: absolute; 
+            font-size: 3.5rem; 
+            top: 50%; left: 50%;
+            transform-origin: center center;
+            animation: spinExplode 1.6s cubic-bezier(0.12, 0.82, 0.165, 1) forwards;
+        }
+        @keyframes spinExplode { 
+            0% { 
+                transform: translate(-50%, -50%) scale(0) rotate(0deg); 
+                opacity: 0; 
+            } 
+            15% {
+                opacity: 1;
+            }
+            100% { 
+                transform: translate(calc(-50% + var(--tx)), calc(-50% + var(--ty))) scale(1.5) rotate(720deg); 
+                opacity: 0; 
+            } 
+        }
+        
+        .basket-shake { animation: basketGetar 0.3s ease; }
+        @keyframes basketGetar { 0%, 100% { transform: translateX(-50%) rotate(0); } 25% { transform: translateX(-54%) rotate(-6deg); } 75% { transform: translateX(-46%) rotate(6deg); } }
+
+        /* ==================== HALAMAN FILOSOFI BUNGA ==================== */
+        #pagePhilo { padding-top: 50px; padding-bottom: 50px; overflow-y: auto; justify-content: flex-start; }
+        .philo-container { width: 100%; max-width: 480px; display: flex; flex-direction: column; align-items: center; gap: 20px; }
+        .philo-photo-frame {
+            width: 100%; max-width: 320px; aspect-ratio: 3/4; border-radius: 20px; overflow: hidden;
+            border: 4px solid #b2c9bd; box-shadow: 0 20px 45px rgba(0,0,0,0.6); position: relative;
+        }
+        .philo-photo-frame img { width: 100%; height: 100%; object-fit: cover; display: block; }
+        .philo-title {
+            font-family: 'Playfair Display', serif; font-weight: 700; text-align: center;
+            font-size: 1.5rem; line-height: 1.3;
+            background: linear-gradient(45deg, #ffccd5, #ffffff, #a2ffd0, #c2ffd8);
+            background-size: 300% 300%;
+            -webkit-background-clip: text; -webkit-text-fill-color: transparent;
+            animation: gradientShift 4s ease infinite;
+            letter-spacing: 1px; text-transform: uppercase;
+        }
+        @media (min-width: 768px) { .philo-title { font-size: 2.1rem; } }
+        .philo-text-card {
+            background: rgba(15, 20, 17, 0.75); backdrop-filter: blur(20px); -webkit-backdrop-filter: blur(20px);
+            border: 1.5px solid rgba(178, 201, 189, 0.35); border-radius: 22px; padding: 24px 22px;
+            width: 100%; box-shadow: 0 15px 35px rgba(0,0,0,0.4);
+        }
+        .philo-entry { margin-bottom: 16px; }
+        .philo-entry:last-child { margin-bottom: 0; }
+        .philo-entry-title { font-family: 'Playfair Display', serif; font-weight: 700; color: #ffccd5; font-size: 1rem; margin-bottom: 6px; }
+        .philo-entry-text { color: #e2f0e9; font-size: 0.88rem; line-height: 1.7; opacity: 0.92; }
+
+        /* ==================== HALAMAN GALERI ==================== */
+        #pageGallery { padding-top: 50px; padding-bottom: 60px; overflow-y: auto; justify-content: flex-start; }
+        .gallery-title {
+            font-family: 'Playfair Display', serif; font-weight: 700; text-align: center;
+            font-size: 1.6rem; margin-bottom: 30px; letter-spacing: 1px;
+            background: linear-gradient(45deg, #ffccd5, #ffffff, #ff758f, #c2ffd8);
+            background-size: 300% 300%; -webkit-background-clip: text; -webkit-text-fill-color: transparent;
+            animation: gradientShift 4s ease infinite; text-transform: uppercase;
+        }
+        @media (min-width: 768px) { .gallery-title { font-size: 2.4rem; } }
+        .gallery-scatter {
+            position: relative; width: 100%; max-width: 900px; margin: 0 auto;
+            min-height: 1400px;
+        }
+        .polaroid {
+            position: absolute; background: #fdfaf5; padding: 14px 14px 40px 14px;
+            border-radius: 4px; box-shadow: 0 15px 30px rgba(0,0,0,0.5);
+            width: 42%; max-width: 220px; cursor: pointer; transition: transform 0.3s ease, z-index 0s;
+        }
+        .polaroid img { width: 100%; aspect-ratio: 1/1; object-fit: cover; display: block; background: #ccc; }
+        .polaroid-caption {
+            text-align: center; font-family: 'Playfair Display', serif; font-weight: 700;
+            color: #333; font-size: 0.75rem; margin-top: 10px; letter-spacing: 1px;
+        }
+        .polaroid:active, .polaroid:hover { transform: scale(1.08) rotate(0deg) !important; z-index: 50 !important; }
+
+        /* ==================== HALAMAN SURAT / AMPLOP ==================== */
+        #pageLetter { justify-content: center; }
+        .envelope-scene { display: flex; flex-direction: column; align-items: center; gap: 26px; width: 100%; max-width: 380px; }
+        .envelope-wrap { width: 100%; max-width: 300px; aspect-ratio: 3/2; position: relative; cursor: pointer; perspective: 1200px; }
+        .envelope-body {
+            position: absolute; inset: 0; background: linear-gradient(135deg, #fff0f3, #ffe3ec);
+            border-radius: 10px; box-shadow: 0 20px 45px rgba(0,0,0,0.55); border: 2px solid #ffb3c1;
+            overflow: hidden;
+        }
+        .envelope-body::after {
+            content: ''; position: absolute; top: 0; left: 0; width: 100%; height: 100%;
+            background: linear-gradient(135deg, transparent 49.3%, rgba(255,179,193,0.5) 49.6%, rgba(255,179,193,0.5) 50.4%, transparent 50.7%);
+        }
+        .envelope-flap {
+            position: absolute; top: 0; left: 0; width: 100%; height: 55%;
+            background: linear-gradient(135deg, #ffccd5, #ff9eb0);
+            clip-path: polygon(0 0, 100% 0, 50% 100%);
+            transform-origin: top center; transition: transform 0.7s cubic-bezier(0.68,-0.2,0.27,1.2);
+            z-index: 6; box-shadow: 0 4px 10px rgba(0,0,0,0.2);
+        }
+        .envelope-flap.open { transform: rotateX(180deg); }
+        .envelope-seal {
+            position: absolute; top: 38%; left: 50%; transform: translate(-50%, -50%);
+            width: 46px; height: 46px; background: radial-gradient(circle, #ff4d6d, #a3193a);
+            border-radius: 50%; display: flex; align-items: center; justify-content: center;
+            font-size: 1.4rem; box-shadow: 0 6px 14px rgba(0,0,0,0.4); z-index: 7;
+            transition: opacity 0.3s ease;
+        }
+        .envelope-seal.hidden { opacity: 0; pointer-events: none; }
+        .envelope-hint {
+            text-align: center; color: #ffccd5; font-size: 0.85rem; font-weight: 700;
+            letter-spacing: 1px; opacity: 0.9; animation: hintPulse 1.8s ease-in-out infinite;
+        }
+        @keyframes hintPulse { 0%,100% { opacity: 0.5; } 50% { opacity: 1; } }
+
+        .letter-paper {
+            width: 100%; max-width: 320px; background: #fffdf7; border-radius: 12px;
+            padding: 28px 24px; box-shadow: 0 20px 45px rgba(0,0,0,0.5);
+            transform: translateY(-30px) scale(0.9); opacity: 0; max-height: 0; overflow: hidden;
+            transition: all 0.6s cubic-bezier(0.25, 1, 0.5, 1);
+        }
+        .letter-paper.show { transform: translateY(0) scale(1); opacity: 1; max-height: 600px; padding: 28px 24px; }
+        .letter-heading {
+            font-family: 'Playfair Display', serif; font-weight: 700; color: #801a30;
+            font-size: 1.2rem; text-align: center; margin-bottom: 16px; letter-spacing: 1px;
+        }
+        .letter-body-text { color: #3a2a2e; font-size: 0.9rem; line-height: 1.9; font-style: italic; }
+        .letter-signature { text-align: right; margin-top: 18px; font-family: 'Playfair Display', serif; font-weight: 700; color: #ff4d6d; font-size: 1rem; }
+    </style>
+</head>
+<body>
+
+    <div class="bg-universe theme-p1" id="bgLayer"></div>
+    <div class="bg-overlay-glow" id="mouseGlow"></div>
+    <div class="massive-bloom-layer" id="massiveLayer"></div>
+
+    <!-- AUDIO BACKSOUND -->
+    <!-- lagu2.mp3 = backsound untuk semua halaman kecuali Surat & Photobooth -->
+    <!-- lagu1.mp3 = backsound khusus halaman Surat -->
+    <audio id="bgMusicMain" src="lagu2.mp3" loop preload="auto"></audio>
+    <audio id="bgMusicLetter" src="lagu1.mp3" loop preload="auto"></audio>
+
+    <!-- P1: WELCOME SCREEN -->
+    <div id="page1" class="page active">
+        <div class="minimal-card">
+            <div class="minimal-inner-line"></div>
+            <h1 class="minimal-title">SELAMAT DATANG DI TAMAN NURUL</h1>
+            <div class="minimal-subtitle">THE SECRET GARDEN</div>
+            <button class="btn-luxury" onclick="changeState('page2', 'theme-p2')">Masuk Taman 🌿</button>
+        </div>
+    </div>
+
+    <!-- P2: LOCK SCREEN -->
+    <div id="page2" class="page">
+        <button class="btn-back" onclick="changeState('page1', 'theme-p1')">↩ Kembali</button>
+        <div class="luxury-card" id="lockCard">
+            <h2 class="live-gradient-text" style="font-size: 1.5rem; margin-bottom: 20px;">Masukkan Sandi 🔑</h2>
+            <div class="hint-text">SANDI ADA DI NOTE BUNGA</div>
+            <input type="text" id="passInput" class="pass-box" placeholder="KODE" maxlength="6" oninput="playTypingSound()">
+            <div id="errorMessage" class="error-text">Sandi Salah! Akses Taman Ditutup 🍂</div>
+            <button class="btn-luxury" style="width: 100%;" onclick="verifyPasswordDramatically()">Buka Pintu Taman 🔓</button>
+        </div>
+    </div>
+
+    <!-- P3: MAIN MENU -->
+    <div id="page3" class="page">
+        <button class="btn-back" onclick="backToLock()">↩ Kunci Pintu</button>
+        <div class="menu-container">
+            <h2 class="live-gradient-text" style="font-size: 2rem; margin-bottom: 20px;">Garden Map</h2>
+            
+            <div class="premium-list-options">
+                <div class="luxe-floating-pod" onclick="changeState('pagePhilo', 'theme-philo')">
+                    <div class="pod-left"><span class="pod-icon">🌸</span><span class="pod-label">FILOSOFI BUNGA</span></div>
+                    <span class="pod-arrow">🍃</span>
+                </div>
+                
+                <div class="luxe-floating-pod" onclick="changeState('pageLetter', 'theme-letter'); resetLetter();">
+                    <div class="pod-left"><span class="pod-icon">✉️</span><span class="pod-label">SURAT</span></div>
+                    <span class="pod-arrow">🍃</span>
+                </div>
+
+                <div class="luxe-floating-pod" onclick="changeState('pageGallery', 'theme-gallery')">
+                    <div class="pod-left"><span class="pod-icon">🖼️</span><span class="pod-label">GALERI</span></div>
+                    <span class="pod-arrow">🍃</span>
+                </div>
+
+                <div class="luxe-floating-pod" onclick="changeState('pageGame', 'theme-game'); startGame();">
+                    <div class="pod-left"><span class="pod-icon">🎮</span><span class="pod-label">GAMES</span></div>
+                    <span class="pod-arrow">🕹️</span>
+                </div>
+
+                <div class="luxe-floating-pod" onclick="changeState('pageBooth', 'theme-booth'); initCamera();">
+                    <div class="pod-left"><span class="pod-icon">📸</span><span class="pod-label" style="color: #ffccd5;">MY PHOTOBOOTH</span></div>
+                    <span class="pod-arrow">✨</span>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- P4: GAME ZONE -->
+    <div id="pageGame" class="page">
+        <button class="btn-back" onclick="stopGame(); changeState('page3', 'theme-p3');">↩ Keluar</button>
+        <div class="game-status-bar">
+            <div>Skor: <span id="scoreVal" style="color: #a2ffd0;">0</span></div>
+            <div id="livesVal">🍃🍃🍃</div>
+        </div>
+        <div id="gameArea">
+            <div id="basket">🧺</div>
+            <div id="gameOverOverlay" class="game-overlay">
+                <h3 class="live-gradient-text" style="font-size: 1.8rem; margin-bottom: 10px;">Sesi Selesai! 🍂</h3>
+                <p style="color: #ffccd5; margin-bottom: 20px;">Kamu berhasil mengumpulkan <span id="finalScore" style="color:#a2ffd0; font-weight:bold;">0</span> poin panen.</p>
+                <button class="btn-luxury" onclick="restartGame()">Main Lagi 🔄</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- P6: FILOSOFI BUNGA -->
+    <div id="pagePhilo" class="page">
+        <button class="btn-back" onclick="changeState('page3', 'theme-p3')">↩ Menu</button>
+        <div class="philo-container">
+            <div class="philo-photo-frame">
+                <img src="bunga1.png" alt="Flowers Carnation Lily Filosofis">
+            </div>
+            <h2 class="philo-title">Flowers Carnation Lily Filosofis</h2>
+            <div class="philo-text-card">
+                <div class="philo-entry">
+                    <div class="philo-entry-title">🌷 Lili Merah Muda (Lily Pink)</div>
+                    <div class="philo-entry-text">Melambangkan keteguhan hati, kemurnian, kasih sayang yang tulus, serta kecantikan yang tak lekang oleh waktu.</div>
+                </div>
+                <div class="philo-entry">
+                    <div class="philo-entry-title">🌸 Anyelir & Aster Merah Muda</div>
+                    <div class="philo-entry-text">Melambangkan keberagaman perasaan yang menyatu dalam keharmonisan, keceriaan, rasa syukur, dan cinta yang mendalam.</div>
+                </div>
+                <div class="philo-entry">
+                    <div class="philo-entry-title">🌺 Kuncup Tulip & Kombinasi Bunga Merah Muda</div>
+                    <div class="philo-entry-text">Melambangkan sebuah awal yang baru, kelembutan, serta semangat pembawa kebahagiaan yang selalu menyala.</div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- P7: GALERI -->
+    <div id="pageGallery" class="page">
+        <button class="btn-back" onclick="changeState('page3', 'theme-p3')">↩ Menu</button>
+        <h2 class="gallery-title">Daftar Daftar Cowo Ganteng</h2>
+        <div class="gallery-scatter" id="galleryScatter"></div>
+    </div>
+
+    <!-- P8: SURAT / AMPLOP -->
+    <div id="pageLetter" class="page">
+        <button class="btn-back" onclick="changeState('page3', 'theme-p3')">↩ Menu</button>
+        <div class="envelope-scene">
+            <h2 class="live-gradient-text" style="font-size: 1.6rem;">Surat Untukmu 💌</h2>
+            <div class="envelope-wrap" id="envelopeWrap" onclick="openEnvelope()">
+                <div class="envelope-body">
+                    <div class="envelope-seal" id="envelopeSeal">💌</div>
+                    <div class="envelope-flap" id="envelopeFlap"></div>
+                </div>
+            </div>
+            <div class="envelope-hint" id="envelopeHint">👆 Sentuh amplop untuk membukanya</div>
+            <div class="letter-paper" id="letterPaper">
+                <div class="letter-heading">For u, Nurul Amalia 🌷</div>
+                <div class="letter-body-text">
+                    Horey, Sigh, it's already been 20 years, hahaha, so fast, but whatever it is, I hope you can continue to be happy wherever you are, surrounded by good people, and don't forget to take care of ur health. Happy birthday pretty.
+                    <br><br>
+                    (terimakasih karena udah selalu cantik kemarin, hari ini, besok, lusa, dan seterusnya selalu. l)
+                </div>
+                <div class="letter-signature">— Dengan Cinta 🍃</div>
+            </div>
+        </div>
+    </div>
+
+    <!-- P5: PHOTOBOOTH AREA -->
+    <div id="pageBooth" class="page">
+        <button class="btn-back" onclick="closeCamera(); changeState('page3', 'theme-p3');">↩ Menu</button>
+        <h2 class="live-gradient-text" style="font-size: 1.6rem; margin-top: 10px;">Premium Photobooth 🌸</h2>
+
+        <div class="booth-container">
+            <!-- LEFT PANE -->
+            <div class="booth-left-pane">
+                <div class="camera-box">
+                    <video id="videoElement" autoplay playsinline class="f-normal"></video>
+                    <div id="countdownBox" class="countdown-overlay">5</div>
+                    <div id="flashLayer" class="flash-effect"></div>
+                </div>
+                
+                <div id="pauseControlUi" class="pause-control-ui">
+                    <span style="color: #a2ffd0; font-weight: bold;">⏸️ Sesi Dipause! Siapkan Pose Berikutnya</span>
+                    <button class="btn-luxury" style="padding: 8px 20px; font-size: 0.8rem;" onclick="resumeShootSequence()">Lanjut Pose Berikutnya ➡️</button>
+                </div>
+
+                <button class="btn-luxury" id="snapBtn" style="width: 100%; padding: 12px 20px;" onclick="startShootSequence()">Mulai Ambil Foto 📸</button>
+
+                <div class="selector-row">
+                    <span class="selector-title">🎨 Filter</span>
+                    <div class="options-flex">
+                        <button class="opt-btn active" onclick="setFilter('normal', this)">Normal</button>
+                        <button class="opt-btn" onclick="setFilter('vintage', this)">Vintage</button>
+                        <button class="opt-btn" onclick="setFilter('soft', this)">Soft Glam</button>
+                        <button class="opt-btn" onclick="setFilter('bw', this)">B&W Noir</button>
+                    </div>
+                </div>
+
+                <div class="selector-row">
+                    <span class="selector-title">🖼️ Premium Frame</span>
+                    <div class="options-flex">
+                        <button class="opt-btn active" onclick="setFrame('fr-botanical-bloom', this)">Botanical Bloom 🌿</button>
+                        <button class="opt-btn" onclick="setFrame('fr-cute-ribbon', this)">Cute Ribbon 🎀</button>
+                        <button class="opt-btn" onclick="setFrame('fr-pearl-love', this)">Pearl Sparkle</button>
+                        <button class="opt-btn" onclick="setFrame('fr-doodles', this)">Luxe Line Art</button>
+                        <button class="opt-btn" onclick="setFrame('fr-pastel-sky', this)">Cosmic Aurora</button>
+                    </div>
+                </div>
+            </div>
+
+            <!-- RIGHT PANE -->
+            <div class="booth-right-pane">
+                <div class="photo-strip-frame fr-botanical-bloom" id="stripFrameTarget">
+                    <div class="strip-slot" id="wrapper1">
+                        <canvas id="slot1"></canvas>
+                        <div class="slot-download-btn" onclick="downloadSingleImageWithFrame(1)">📥</div>
+                    </div>
+                    <div class="strip-slot" id="wrapper2">
+                        <canvas id="slot2"></canvas>
+                        <div class="slot-download-btn" onclick="downloadSingleImageWithFrame(2)">📥</div>
+                    </div>
+                    <div class="strip-slot" id="wrapper3">
+                        <canvas id="slot3"></canvas>
+                        <div class="slot-download-btn" onclick="downloadSingleImageWithFrame(3)">📥</div>
+                    </div>
+                    <div class="strip-slot" id="wrapper4">
+                        <canvas id="slot4"></canvas>
+                        <div class="slot-download-btn" onclick="downloadSingleImageWithFrame(4)">📥</div>
+                    </div>
+                    <div class="strip-footer-logo">MY PHOTOBOOTH</div>
+                </div>
+
+                <div style="display:flex; gap: 8px; width:100%;">
+                    <button class="opt-btn" style="flex:1; background:rgba(255,255,255,0.1); border-color: rgba(255,255,255,0.2);" onclick="clearStrip()">Retake 🔄</button>
+                    <button class="btn-luxury" style="flex:1.5; padding:10px 12px; font-size:0.8rem;" onclick="downloadFullStripDirectly()">Download Strip 📥</button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        const flowerTypes = ['🌸', '🌺', '🌹', '💮', '🌷'];
+        const audioCtx = new (window.AudioContext || window.webkitAudioContext)();
+        let localStream = null;
+        let selectedFilter = 'f-normal';
+        let globalCurrentSlot = 1;
+        let isSequenceRunning = false;
+
+        /* ==================== BACKSOUND CONTROLLER ==================== */
+        const bgMusicMain = document.getElementById('bgMusicMain');
+        const bgMusicLetter = document.getElementById('bgMusicLetter');
+        bgMusicMain.volume = 0.35;
+        bgMusicLetter.volume = 0.35;
+
+        // Halaman yang TIDAK memakai backsound sama sekali
+        const NO_MUSIC_PAGES = ['pageBooth'];
+        // Halaman yang memakai backsound khusus (lagu1)
+        const LETTER_MUSIC_PAGES = ['pageLetter'];
+
+        function updateBacksound(pageId) {
+            if (NO_MUSIC_PAGES.includes(pageId)) {
+                bgMusicMain.pause();
+                bgMusicLetter.pause();
+            } else if (LETTER_MUSIC_PAGES.includes(pageId)) {
+                bgMusicMain.pause();
+                bgMusicLetter.currentTime = bgMusicLetter.currentTime || 0;
+                bgMusicLetter.play().catch(()=>{});
+            } else {
+                bgMusicLetter.pause();
+                bgMusicMain.play().catch(()=>{});
+            }
+        }
+
+        // Browser modern butuh interaksi pertama untuk memutar audio.
+        // Backsound utama (lagu2) mulai diputar begitu user pertama kali menyentuh halaman.
+        let audioUnlocked = false;
+        function unlockAudioOnce() {
+            if (audioUnlocked) return;
+            audioUnlocked = true;
+            const activePage = document.querySelector('.page.active');
+            if (activePage) updateBacksound(activePage.id);
+        }
+        window.addEventListener('click', unlockAudioOnce, { once: true });
+        window.addEventListener('touchstart', unlockAudioOnce, { once: true });
+
+        function playCrystalSound(freq, duration = 0.5) {
+            try {
+                let osc = audioCtx.createOscillator(); let gain = audioCtx.createGain();
+                osc.type = 'triangle'; osc.frequency.setValueAtTime(freq, audioCtx.currentTime);
+                gain.gain.setValueAtTime(0.12, audioCtx.currentTime);
+                gain.gain.exponentialRampToValueAtTime(0.0001, audioCtx.currentTime + duration);
+                osc.connect(gain); gain.connect(audioCtx.destination);
+                osc.start(); osc.stop(audioCtx.currentTime + duration);
+            } catch(e){}
+        }
+
+        function playChimeBell() { playCrystalSound(880, 0.4); }
+        function playTypingSound() { playCrystalSound(1100, 0.1); } 
+        function playCatchSound() { playCrystalSound(987.77, 0.3); } 
+        function playSymphonySuccess() {
+            const notes = [587.33, 698.46, 880.00, 1174.66];
+            notes.forEach((note, index) => { setTimeout(() => { playCrystalSound(note, 0.6); }, index * 90); });
+        }
+        function playErrorSound() {
+            try {
+                let osc = audioCtx.createOscillator(); let gain = audioCtx.createGain();
+                osc.type = 'sine'; osc.frequency.setValueAtTime(150, audioCtx.currentTime);
+                gain.gain.setValueAtTime(0.12, audioCtx.currentTime);
+                gain.gain.linearRampToValueAtTime(0.01, audioCtx.currentTime + 0.3);
+                osc.connect(gain); gain.connect(audioCtx.destination);
+                osc.start(); osc.stop(audioCtx.currentTime + 0.3);
+            } catch(e){}
+        }
+
+        function updateAuraPosition(x, y) {
+            document.documentElement.style.setProperty('--cx', x + 'px');
+            document.documentElement.style.setProperty('--cy', y + 'px');
+        }
+        window.addEventListener('mousemove', (e) => updateAuraPosition(e.clientX, e.clientY));
+        window.addEventListener('touchmove', (e) => { if(e.touches.length > 0) updateAuraPosition(e.touches[0].clientX, e.touches[0].clientY); }, { passive: true });
+
+        const bgLayer = document.getElementById('bgLayer');
+        for (let i = 0; i < 15; i++) {
+            let petal = document.createElement('div'); let size = Math.random() * 10 + 10;
+            petal.classList.add('falling-petal'); petal.style.left = Math.random() * 100 + 'vw';
+            petal.style.width = size + 'px'; petal.style.height = (size * 1.3) + 'px';
+            petal.style.animationDelay = Math.random() * 5 + 's'; petal.style.animationDuration = Math.random() * 5 + 5 + 's';
+            bgLayer.appendChild(petal);
+        }
+
+        function changeState(pageId, themeClass) {
+            playChimeBell();
+            document.querySelectorAll('.page').forEach(p => p.classList.remove('active'));
+            document.getElementById(pageId).classList.add('active');
+            document.getElementById('bgLayer').className = 'bg-universe ' + themeClass;
+            updateBacksound(pageId);
+        }
+
+        function backToLock() {
+            document.getElementById('passInput').value = "";
+            document.getElementById('errorMessage').style.display = 'none';
+            changeState('page2', 'theme-p2');
+        }
+
+        document.addEventListener('click', function(e) {
+            if(e.target.tagName === 'BUTTON' || e.target.closest('.luxe-floating-pod') || e.target.id === 'gameArea' || e.target.closest('#basket') || e.target.tagName === 'INPUT' || e.target.closest('.minimal-card') || e.target.closest('.booth-container') || e.target.closest('.slot-download-btn') || e.target.closest('.envelope-wrap') || e.target.closest('.polaroid')) return;
+            playCrystalSound(1250, 0.12);
+            let container = document.createElement('div'); container.classList.add('click-flower-container');
+            container.style.left = e.clientX + 'px'; container.style.top = e.clientY + 'px';
+            let flower = document.createElement('div'); flower.classList.add('click-main-flower');
+            flower.innerText = flowerTypes[Math.floor(Math.random() * flowerTypes.length)];
+            container.appendChild(flower);
+            document.body.appendChild(container);
+            setTimeout(() => container.remove(), 700);
+        });
+
+        /* TRIGGER HIGH-SPEED SPINNING BURST ANIMATION */
+        function triggerMassiveBloomBurst() {
+            const layer = document.getElementById('massiveLayer');
+            
+            for(let i = 0; i < 32; i++) {
+                let f = document.createElement('div');
+                f.classList.add('stage-bloom-flower');
+                f.innerText = flowerTypes[Math.floor(Math.random() * flowerTypes.length)];
+                
+                let angle = (i / 32) * Math.PI * 2;
+                let distance = Math.random() * 260 + 150; 
+                let tx = Math.cos(angle) * distance + 'px';
+                let ty = Math.sin(angle) * distance + 'px';
+                
+                f.style.setProperty('--tx', tx);
+                f.style.setProperty('--ty', ty);
+                f.style.animationDelay = (Math.random() * 0.15) + 's';
+                
+                layer.appendChild(f);
+                setTimeout(() => f.remove(), 1600);
+            }
+        }
+
+        function verifyPasswordDramatically() {
+            const input = document.getElementById('passInput');
+            const card = document.getElementById('lockCard');
+            const errMsg = document.getElementById('errorMessage');
+            
+            if (input.value === "060706") {
+                errMsg.style.display = 'none'; 
+                playSymphonySuccess();
+                triggerMassiveBloomBurst(); 
+                setTimeout(() => {
+                    changeState('page3', 'theme-p3');
+                }, 700);
+            } else {
+                playErrorSound();
+                errMsg.style.display = 'block';
+                card.classList.add('shake');
+                setTimeout(() => card.classList.remove('shake'), 400);
+            }
+        }
+
+        /* ==================== GAME ZONE LOGIC ==================== */
+        let gameInterval, flowerSpawnInterval;
+        let score = 0, lives = 3, isPlaying = false;
+        const gameArea = document.getElementById('gameArea');
+        const basket = document.getElementById('basket');
+        let basketX = 170; 
+
+        function handleGameMove(e) {
+            if (!isPlaying) return;
+            const rect = gameArea.getBoundingClientRect();
+            let clientX = e.clientX;
+            if (e.touches && e.touches.length > 0) clientX = e.touches[0].clientX;
+            let relativeX = clientX - rect.left;
+            if (relativeX < 35) relativeX = 35;
+            if (relativeX > rect.width - 35) relativeX = rect.width - 35;
+            basketX = relativeX;
+            basket.style.left = basketX + 'px';
+        }
+        gameArea.addEventListener('mousemove', handleGameMove);
+        gameArea.addEventListener('touchmove', handleGameMove, { passive: true });
+
+        function startGame() {
+            score = 0; lives = 3; isPlaying = true;
+            document.getElementById('scoreVal').innerText = score;
+            document.getElementById('livesVal').innerText = '🍃🍃🍃';
+            document.getElementById('gameOverOverlay').classList.remove('show');
+            document.querySelectorAll('.game-falling-flower, .placed-flower').forEach(el => el.remove());
+            flowerSpawnInterval = setInterval(spawnGameFlower, 900);
+            gameInterval = setInterval(updateGamePhysics, 20);
+        }
+
+        function spawnGameFlower() {
+            if (!isPlaying) return;
+            let f = document.createElement('div'); f.classList.add('game-falling-flower');
+            f.innerText = flowerTypes[Math.floor(Math.random() * flowerTypes.length)];
+            f.style.left = (Math.random() * (gameArea.clientWidth - 40) + 10) + 'px';
+            f.style.top = '-40px'; f.dataset.y = -40; f.dataset.speed = Math.random() * 2 + 2.5;
+            gameArea.appendChild(f);
+        }
+
+        function updateGamePhysics() {
+            const flowers = document.querySelectorAll('.game-falling-flower');
+            const areaHeight = gameArea.clientHeight;
+            flowers.forEach(f => {
+                let y = parseFloat(f.dataset.y) + parseFloat(f.dataset.speed);
+                f.style.top = y + 'px'; f.dataset.y = y;
+                let fX = parseFloat(f.style.left);
+                if (y >= areaHeight - 70 && y <= areaHeight - 40) {
+                    if (Math.abs(fX - basketX) < 40) {
+                        playCatchSound(); score += 10;
+                        document.getElementById('scoreVal').innerText = score;
+                        f.remove(); return;
+                    }
+                }
+                if (y > areaHeight) {
+                    f.remove(); lives--;
+                    let heartStr = ''; for(let i=0; i<lives; i++) heartStr += '🍃';
+                    document.getElementById('livesVal').innerText = heartStr || '🍂';
+                    if (lives <= 0) endGame();
+                }
+            });
+        }
+
+        function endGame() { isPlaying = false; clearInterval(gameInterval); clearInterval(flowerSpawnInterval); document.getElementById('finalScore').innerText = score; document.getElementById('gameOverOverlay').classList.add('show'); playErrorSound(); }
+        function stopGame() { isPlaying = false; clearInterval(gameInterval); clearInterval(flowerSpawnInterval); }
+        function restartGame() { stopGame(); startGame(); }
+
+        /* ==================== GALERI: RENDER FOTO ACAK POLAROID ==================== */
+        function renderGallery() {
+            const scatter = document.getElementById('galleryScatter');
+            scatter.innerHTML = '';
+            const totalPhotos = 7;
+            // Kolom acak agar terlihat "berantakan" tapi tidak bertumpuk parah
+            const positions = [
+                { top: 0,   left: 2,  rot: -8 },
+                { top: 5,   left: 48, rot: 6 },
+                { top: 260, left: 8,  rot: 5 },
+                { top: 300, left: 52, rot: -10 },
+                { top: 560, left: 4,  rot: 9 },
+                { top: 600, left: 46, rot: -5 },
+                { top: 860, left: 22, rot: 4 }
+            ];
+            for (let i = 1; i <= totalPhotos; i++) {
+                const pos = positions[i - 1];
+                const div = document.createElement('div');
+                div.className = 'polaroid';
+                div.style.top = pos.top + 'px';
+                div.style.left = pos.left + '%';
+                div.style.transform = `rotate(${pos.rot}deg)`;
+                div.style.zIndex = i;
+                div.onclick = () => { playChimeBell(); };
+                div.innerHTML = `
+                    <img src="foto${i}.jpg" alt="foto${i}">
+                    <div class="polaroid-caption">Foto ${i} 🌷</div>
+                `;
+                scatter.appendChild(div);
+            }
+            // Sesuaikan tinggi container scatter agar cukup untuk scroll
+            scatter.style.minHeight = '1100px';
+        }
+        renderGallery();
+
+        /* ==================== SURAT / AMPLOP LOGIC ==================== */
+        let envelopeOpened = false;
+        function resetLetter() {
+            envelopeOpened = false;
+            document.getElementById('envelopeFlap').classList.remove('open');
+            document.getElementById('envelopeSeal').classList.remove('hidden');
+            document.getElementById('letterPaper').classList.remove('show');
+            document.getElementById('envelopeHint').style.display = 'block';
+        }
+        function openEnvelope() {
+            if (envelopeOpened) return;
+            envelopeOpened = true;
+            playChimeBell();
+            document.getElementById('envelopeSeal').classList.add('hidden');
+            document.getElementById('envelopeFlap').classList.add('open');
+            document.getElementById('envelopeHint').style.display = 'none';
+            setTimeout(() => {
+                playSymphonySuccess();
+                document.getElementById('letterPaper').classList.add('show');
+            }, 500);
+        }
+
+        /* ==================== PHOTOBOOTH ENGINE ==================== */
+        async function initCamera() {
+            const video = document.getElementById('videoElement');
+            try {
+                localStream = await navigator.mediaDevices.getUserMedia({
+                    video: { width: 640, height: 480, facingMode: 'user' }, audio: false
+                });
+                video.srcObject = localStream;
+            } catch (err) {
+                alert("Gagal mengakses kamera! Pastikan izin kamera aktif.");
+            }
+        }
+
+        function closeCamera() { if (localStream) localStream.getTracks().forEach(track => track.stop()); }
+
+        function setFilter(type, btn) {
+            document.getElementById('videoElement').className = 'f-' + type; selectedFilter = 'f-' + type;
+            btn.parentElement.querySelectorAll('.opt-btn').forEach(b => b.classList.remove('active'));
+            btn.classList.add('active'); playChimeBell();
+        }
+
+        function setFrame(frameClass, btn) {
+            document.getElementById('stripFrameTarget').className = 'photo-strip-frame ' + frameClass;
+            btn.parentElement.querySelectorAll('.opt-btn').forEach(b => b.classList.remove('active'));
+            btn.classList.add('active'); playChimeBell();
+        }
+
+        function clearStrip() {
+            globalCurrentSlot = 1; isSequenceRunning = false;
+            document.getElementById('pauseControlUi').style.display = 'none';
+            document.getElementById('snapBtn').disabled = false;
+            document.getElementById('snapBtn').innerText = "Mulai Ambil Foto 📸";
+            for (let i = 1; i <= 4; i++) {
+                const canvas = document.getElementById('slot' + i);
+                canvas.getContext('2d').clearRect(0, 0, canvas.width, canvas.height);
+            }
+        }
+
+        function startShootSequence() { globalCurrentSlot = 1; isSequenceRunning = true; runCountdownAndCapture(); }
+
+        function runCountdownAndCapture() {
+            if (globalCurrentSlot > 4) { finishShootSequence(); return; }
+            const snapBtn = document.getElementById('snapBtn');
+            const countdownBox = document.getElementById('countdownBox');
+            const pauseUi = document.getElementById('pauseControlUi');
+            const flashLayer = document.getElementById('flashLayer');
+
+            snapBtn.disabled = true; snapBtn.innerText = `Mengambil Foto ${globalCurrentSlot}/4...`;
+            pauseUi.style.display = 'none';
+
+            let counter = 5; countdownBox.innerText = counter; countdownBox.classList.add('show');
+
+            let timer = setInterval(() => {
+                counter--;
+                if (counter > 0) { countdownBox.innerText = counter; playTypingSound(); } 
+                else {
+                    clearInterval(timer); countdownBox.classList.remove('show');
+                    flashLayer.style.animation = 'flashAnim 0.3s ease-out';
+                    playCrystalSound(600, 0.15);
+                    setTimeout(() => { flashLayer.style.animation = 'none'; }, 300);
+
+                    captureToCanvas(globalCurrentSlot);
+                    
+                    if (globalCurrentSlot < 4) {
+                        isSequenceRunning = false; pauseUi.style.display = 'flex';
+                        snapBtn.innerText = `Foto ${globalCurrentSlot} Berhasil! Sesi Dipause ⏸️`;
+                    } else {
+                        globalCurrentSlot++; finishShootSequence();
+                    }
+                }
+            }, 1000);
+        }
+
+        function resumeShootSequence() { if (isSequenceRunning) return; playChimeBell(); globalCurrentSlot++; isSequenceRunning = true; runCountdownAndCapture(); }
+        function finishShootSequence() { const snapBtn = document.getElementById('snapBtn'); snapBtn.disabled = false; snapBtn.innerText = "Mulai Ambil Foto 📸"; document.getElementById('pauseControlUi').style.display = 'none'; playSymphonySuccess(); }
+
+        function captureToCanvas(slotIndex) {
+            const video = document.getElementById('videoElement');
+            const canvas = document.getElementById('slot' + slotIndex);
+            const ctx = canvas.getContext('2d');
+            canvas.width = 640; canvas.height = 480;
+            ctx.clearRect(0, 0, canvas.width, canvas.height);
+            ctx.filter = window.getComputedStyle(video).filter;
+            ctx.translate(canvas.width, 0); ctx.scale(-1, 1);
+            ctx.drawImage(video, 0, 0, canvas.width, canvas.height);
+            ctx.setTransform(1, 0, 0, 1, 0, 0);
+        }
+
+        /* DOWNLOAD INDIVIDU SLOT */
+        function downloadSingleImageWithFrame(slotNum) {
+            const sourceCanvas = document.getElementById('slot' + slotNum);
+            const ctxCheck = sourceCanvas.getContext('2d');
+            const isBlank = !ctxCheck.getImageData(0, 0, sourceCanvas.width, sourceCanvas.height).data.some(c => c !== 0);
+            if (isBlank) { playErrorSound(); alert(`Foto slot ${slotNum} kosong!`); return; }
+
+            playChimeBell();
+            const currentFrameElement = document.getElementById('stripFrameTarget');
+            const style = window.getComputedStyle(currentFrameElement);
+
+            const renderCanvas = document.createElement('canvas');
+            renderCanvas.width = 800; renderCanvas.height = 800;
+            const renderCtx = renderCanvas.getContext('2d');
+
+            renderCtx.fillStyle = style.backgroundColor; renderCtx.fillRect(0, 0, 800, 800);
+            
+            // Render Background Pattern Custom Canvas
+            if(currentFrameElement.classList.contains('fr-botanical-bloom')) {
+                renderCtx.fillStyle = '#ffccd5';
+                for (let x = 20; x < 800; x += 50) { for (let y = 20; y < 800; y += 50) { renderCtx.beginPath(); renderCtx.arc(x, y, 5, 0, Math.PI * 2); renderCtx.fill(); } }
+            } else if(currentFrameElement.classList.contains('fr-cute-ribbon')) {
+                renderCtx.strokeStyle = '#ff4d6d'; renderCtx.lineWidth = 2;
+                for (let i = -800; i < 800; i += 40) { renderCtx.beginPath(); renderCtx.moveTo(i, 0); renderCtx.lineTo(i + 800, 800); renderCtx.stroke(); }
+            } else {
+                renderCtx.fillStyle = style.borderColor || '#ffccd5';
+                for (let x = 20; x < 800; x += 40) { for (let y = 20; y < 800; y += 40) { renderCtx.beginPath(); renderCtx.arc(x, y, 3, 0, Math.PI * 2); renderCtx.fill(); } }
+            }
+
+            renderCtx.strokeStyle = style.borderColor; renderCtx.lineWidth = 24; renderCtx.strokeRect(12, 12, 776, 776);
+            renderCtx.fillStyle = "rgba(255, 255, 255, 0.95)"; renderCtx.fillRect(75, 55, 650, 540);
+
+            renderCtx.filter = ctxCheck.filter;
+            renderCtx.drawImage(sourceCanvas, 87, 67, 626, 516);
+            renderCtx.filter = 'none';
+
+            renderCtx.fillStyle = style.color || '#ff4d6d';
+            renderCtx.font = "bold 28px 'Playfair Display', serif"; renderCtx.textAlign = "center"; renderCtx.letterSpacing = "6px";
+            renderCtx.fillText("MY PHOTOBOOTH", 400, 680);
+
+            triggerDownload(renderCanvas.toDataURL('image/png'), `MyPhotobooth_Slot_${slotNum}.png`);
+        }
+
+        /* DIRECT DOWNLOAD FULL STRIP */
+        function downloadFullStripDirectly() {
+            const checkCanvas = document.getElementById('slot4');
+            const ctxCheck = checkCanvas.getContext('2d');
+            const isBlank = !ctxCheck.getImageData(0, 0, checkCanvas.width, checkCanvas.height).data.some(c => c !== 0);
+            if (isBlank) { playErrorSound(); alert("Harap selesaikan keempat sesi foto terlebih dahulu!"); return; }
+
+            playChimeBell();
+            const currentFrameElement = document.getElementById('stripFrameTarget');
+            const style = window.getComputedStyle(currentFrameElement);
+
+            const stripCanvas = document.createElement('canvas');
+            stripCanvas.width = 450; stripCanvas.height = 1400;
+            const sCtx = stripCanvas.getContext('2d');
+
+            sCtx.fillStyle = style.backgroundColor; sCtx.fillRect(0, 0, 450, 1400);
+
+            // Pattern render on download strip
+            if(currentFrameElement.classList.contains('fr-botanical-bloom')) {
+                sCtx.fillStyle = '#ffccd5';
+                for (let x = 15; x < 450; x += 35) { for (let y = 15; y < 1400; y += 35) { sCtx.beginPath(); sCtx.arc(x, y, 4, 0, Math.PI * 2); sCtx.fill(); } }
+            } else if(currentFrameElement.classList.contains('fr-cute-ribbon')) {
+                sCtx.strokeStyle = 'rgba(255, 77, 109, 0.3)'; sCtx.lineWidth = 2;
+                for (let i = -1400; i < 450; i += 30) { sCtx.beginPath(); sCtx.moveTo(i, 0); sCtx.lineTo(i + 1400, 1400); sCtx.stroke(); }
+            } else {
+                sCtx.fillStyle = style.borderColor || '#ffccd5';
+                for (let x = 15; x < 450; x += 30) { for (let y = 15; y < 1400; y += 30) { sCtx.beginPath(); sCtx.arc(x, y, 2, 0, Math.PI * 2); sCtx.fill(); } }
+            }
+
+            sCtx.strokeStyle = style.borderColor; sCtx.lineWidth = 16;
+            sCtx.strokeRect(8, 8, 434, 1384);
+
+            let currentY = 40; 
+            for (let i = 1; i <= 4; i++) {
+                const srcCanvas = document.getElementById('slot' + i);
+                
+                sCtx.fillStyle = "rgba(255, 255, 255, 0.95)";
+                sCtx.fillRect(35, currentY, 380, 275);
+                sCtx.strokeStyle = "rgba(0, 0, 0, 0.06)";
+                sCtx.lineWidth = 2;
+                sCtx.strokeRect(35, currentY, 380, 275);
+
+                sCtx.filter = srcCanvas.getContext('2d').filter;
+                sCtx.drawImage(srcCanvas, 42, currentY + 7, 366, 261);
+                sCtx.filter = 'none';
+
+                currentY += 295; 
+            }
+
+            sCtx.fillStyle = style.color || '#ff4d6d';
+            sCtx.font = "bold 22px 'Playfair Display', serif"; sCtx.textAlign = "center"; sCtx.letterSpacing = "5px";
+            sCtx.fillText("MY PHOTOBOOTH", 225, 1310);
+
+            triggerDownload(stripCanvas.toDataURL('image/png'), 'MyBotanical_PhotoStrip.png');
+        }
+
+        function triggerDownload(url, filename) {
+            const link = document.createElement('a');
+            link.download = filename; link.href = url;
+            document.body.appendChild(link); link.click();
+            document.body.removeChild(link);
+        }
+    </script>
+</body>
+</html>
